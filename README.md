@@ -21,6 +21,8 @@ Pick two folders, auto-match images by filename, and compare them with three mod
 - **Pixel diff** — pixelmatch-powered overlay with diff percentage
 - **Slider** — Draggable overlay to reveal differences
 
+Supported image formats: PNG, JPEG, WebP, GIF, HEIC, and HEIF.
+
 Save folder pairs as named projects. Session auto-restores on relaunch.
 
 <div align="center">

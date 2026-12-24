@@ -3,8 +3,7 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { readDir } from "@tauri-apps/plugin-fs";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { ImageFile } from "@/lib/types";
-
-const IMAGE_EXTENSIONS = new Set(["png", "jpg", "jpeg", "webp", "gif"]);
+import { isSupportedImageFilename } from "@/lib/imageFormats";
 
 function normalizeFilename(name: string): string {
   const lastDot = name.lastIndexOf(".");
@@ -17,8 +16,7 @@ async function readImageFiles(dirPath: string, cacheBust: number): Promise<Image
   const files: ImageFile[] = [];
   for (const entry of entries) {
     if (entry.isDirectory) continue;
-    const ext = entry.name.split(".").pop()?.toLowerCase() ?? "";
-    if (!IMAGE_EXTENSIONS.has(ext)) continue;
+    if (!isSupportedImageFilename(entry.name)) continue;
     const filePath = `${dirPath}/${entry.name}`;
     files.push({
       name: entry.name,
